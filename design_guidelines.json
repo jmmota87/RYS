@@ -1,0 +1,119 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast",
+  "language": "es",
+  "typography": {
+    "headings": {
+      "fontFamily": "Manrope, sans-serif",
+      "weights": ["600", "800"],
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "fontFamily": "'IBM Plex Sans', sans-serif",
+      "weights": ["400", "500", "600"],
+      "tracking": "tracking-normal"
+    },
+    "mono": {
+      "fontFamily": "'IBM Plex Mono', monospace",
+      "weights": ["400", "500"],
+      "usage": "Data points, IDs, dates, and phone numbers for better scanability"
+    }
+  },
+  "colors": {
+    "background": {
+      "main": "bg-slate-50",
+      "card": "bg-white",
+      "sidebar": "bg-slate-900"
+    },
+    "text": {
+      "primary": "text-slate-900",
+      "secondary": "text-slate-600",
+      "inverse": "text-white"
+    },
+    "border": "border-slate-200",
+    "accents": {
+      "primary": "bg-blue-600 text-white hover:bg-blue-700",
+      "secondary": "bg-slate-900 text-white hover:bg-slate-800"
+    },
+    "status": {
+      "Entrevistado": "bg-amber-100 text-amber-800 border border-amber-200",
+      "Aprobado": "bg-blue-100 text-blue-800 border border-blue-200",
+      "Rechazado": "bg-red-100 text-red-800 border border-red-200",
+      "Contratado": "bg-emerald-100 text-emerald-800 border border-emerald-200"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Data-dense, crisp, structured. Generous padding inside containers, tight gaps between related data points. Optical alignment over mathematical.",
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "card_padding": "p-6 lg:p-8",
+    "border_radius": "rounded-sm",
+    "borders": "border border-slate-200",
+    "shadows": "shadow-sm hover:shadow-md transition-shadow duration-200"
+  },
+  "components": {
+    "sidebar": "Collapsible left sidebar (Menú Lateral). Dark mode (bg-slate-900 text-slate-300) for high contrast against the light dashboard. Active links get bright white text and a blue left-border indicator.",
+    "tables": "Shadcn datatables. Use border-collapse for grid lines. Sticky headers. Right-align numbers and monetary values. Ensure data-testid on every row action.",
+    "cards": "Flat background (bg-white), 1px subtle border (border-slate-200), no heavy shadow. Content-focused.",
+    "buttons": "Sharp edges (rounded-sm). High contrast. Primary CTA is deep blue, secondary is outline or dark slate.",
+    "badges": "Used heavily for Candidate Status and Payment Status. Subtle background, bold text, 1px border. Extremely useful for quick scanning.",
+    "forms": "Inputs should have bg-slate-50 on focus, crisp borders. Use Shadcn forms, select, and date pickers. Never use native browser date/select."
+  },
+  "pages": [
+    {
+      "name": "Panel de Control (Dashboard)",
+      "description": "Overview of active work orders, recent candidates, and top-level KPIs (Total hires, open orders). Uses top-row summary KPIs.",
+      "testing_ids": ["dashboard-kpi-cards", "recent-candidates-list"]
+    },
+    {
+      "name": "Listado de Candidatos (Candidates)",
+      "description": "Datatable showing Full Name, Phone 1, Phone 2, Status (Entrevistado, Aprobado, Rechazado, Contratado). Quick action to link to an Order.",
+      "testing_ids": ["candidate-table", "add-candidate-btn", "status-badge", "link-order-action"]
+    },
+    {
+      "name": "Listado de Clientes (Clients)",
+      "description": "Datatable showing ID (Identificación), Name, Warranty Period, Payment Status (text field like 'Pendiente', 'Pagado', '50%').",
+      "testing_ids": ["client-table", "add-client-btn"]
+    },
+    {
+      "name": "Órdenes de Trabajo (Work Orders)",
+      "description": "Cards or Table showing Work Orders: Client linked, Role, Headcount, Start Date. Allows linking multiple approved candidates to it.",
+      "testing_ids": ["order-table", "create-order-btn", "view-linked-candidates-btn"]
+    }
+  ],
+  "motion_and_interactions": {
+    "hover": "Hovering over table rows changes background to bg-slate-50. Buttons have slight translateY(-1px).",
+    "transitions": "transition-all duration-200 ease-in-out",
+    "modals": "Slide-in from right (Drawer) or crisp centered Dialog with backdrop-blur-sm for forms."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1649521712353-e3661b4d42f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBvZmZpY2UlMjBiYWNrZ3JvdW5kJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzgwNDk0MzA0fDA&ixlib=rb-4.1.0&q=85",
+        "category": "auth_background",
+        "description": "Professional office background for the login page, use with bg-black/50 overlay"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHBlcnNvbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDQ5NDMwNHww&ixlib=rb-4.1.0&q=85",
+        "category": "candidate_avatar_female",
+        "description": "Sample avatar for female candidate profiles"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHBlcnNvbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDQ5NDMwNHww&ixlib=rb-4.1.0&q=85",
+        "category": "candidate_avatar_male",
+        "description": "Sample avatar for male candidate profiles"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use Phosphor Icons (yarn add @phosphor-icons/react) for a professional B2B look.",
+    "The UI must be entirely in Spanish.",
+    "Implement the Layout with a persistent Sidebar on the left and a top header containing the page title.",
+    "Use Shadcn UI tables for Candidate, Client, and Work Order lists. Add pagination or scrolling if necessary.",
+    "Include 'data-testid' attributes on all buttons, form inputs, and table rows to ensure testability.",
+    "Candidate statuses must be visually distinct using the defined badge colors.",
+    "Linking candidates to work orders can be done via a Modal (Shadcn Dialog) or a multi-select dropdown within the Work Order view.",
+    "Use .js instead of .tsx for component files.",
+    "Avoid generic border-radius; use rounded-sm or rounded-none to maintain the 'Swiss & High-Contrast' technical feel.",
+    "Ensure the fonts Manrope and IBM Plex Sans are imported in the index.html or global css."
+  ]
+}
